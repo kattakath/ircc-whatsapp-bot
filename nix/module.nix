@@ -289,6 +289,10 @@ in
         ProgramArguments = [ (lib.getExe runner) ];
         RunAtLoad = true;
         KeepAlive = true;
+        # The bot exits after 3 reconnects (~28s) so the supervisor restarts it. With
+        # launchd's 10s default a server-side rejection (405 on a retired WA version,
+        # 2026-12-01) became 1,036 logins in a row; 120s cuts that rate about 3x.
+        ThrottleInterval = 120;
         StandardOutPath = "${config.home.homeDirectory}/Library/Logs/ircc-whatsapp-bot.log";
         StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/ircc-whatsapp-bot.log";
       };
@@ -299,6 +303,7 @@ in
       Service = {
         ExecStart = lib.getExe runner;
         Restart = "always";
+        RestartSec = 120; # the same restart spacing as launchd's ThrottleInterval above
       };
       Install.WantedBy = [ "default.target" ];
     };
