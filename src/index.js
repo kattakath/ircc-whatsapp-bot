@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import "dotenv/config";
-import { makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } from "@whiskeysockets/baileys";
+import { makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion, fetchLatestWaWebVersion } from "@whiskeysockets/baileys";
 import { PostgresSaver } from "@langchain/langgraph-checkpoint-postgres";
 import qrcode from "qrcode-terminal";
 import pino from "pino";
@@ -15,6 +15,7 @@ import { CAPTION_PREFACE, FILLER_TEXT, handleTurn } from "./turn.js";
 import { createHolder, createQueues, createSender } from "./outbox.js";
 import { OFFLINE_NOTE, OFFLINE_PREFACE, acceptInbound, createSeen, planBacklog } from "./offline.js";
 import { findSensitive, sensitiveReply } from "./redact.js";
+import { resolveWaVersion } from "./waversion.js";
 
 // One checkpointer/compiled graph shared across the whole process — on the
 // local Postgres at RAGDB_URI (retrieval itself is Cloudflare AI Search, see
@@ -84,7 +85,13 @@ let pairingCodeRequested = false;
 
 async function start() {
   const { state, saveCreds } = await useMultiFileAuthState("auth");
-  const { version } = await fetchLatestBaileysVersion();
+  // Live WA Web version first: the repo constant once served a retired version (405 loop).
+  const { version } = await resolveWaVersion({
+    fetchers: [
+      ["web.whatsapp.com", fetchLatestWaWebVersion],
+      ["baileys-repo", fetchLatestBaileysVersion],
+    ],
+  });
 
   const sock = makeWASocket({
     version,
