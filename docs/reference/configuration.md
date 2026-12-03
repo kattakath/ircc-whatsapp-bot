@@ -50,6 +50,9 @@ services.irccWhatsappBot = {
 };
 ```
 
+`openaiTimeoutMs` sets the per-call synthesis deadline (`OPENAI_TIMEOUT_MS`). Null keeps the
+default in `src/llm.js`. Raise it for a local model whose cold calls run long.
+
 ## Tracing
 
 LangSmith tracing (`LANGCHAIN_TRACING_V2`, `LANGCHAIN_API_KEY`, `LANGCHAIN_PROJECT`) is off

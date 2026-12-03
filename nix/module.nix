@@ -125,6 +125,9 @@ let
       exit 1
     fi
     export OPENAI_MODEL=${lib.escapeShellArg cfg.model}
+    ${lib.optionalString (cfg.openaiTimeoutMs != null) ''
+      export OPENAI_TIMEOUT_MS=${toString cfg.openaiTimeoutMs}
+    ''}
     export RAGDB_URI=${lib.escapeShellArg cfg.ragdbUri}
     mkdir -p ${lib.escapeShellArg cfg.stateDir}
     cd ${lib.escapeShellArg cfg.stateDir}
@@ -177,6 +180,19 @@ in
         Null means api.openai.com. When set, OPENAI_API_KEY is no longer looked
         up in the Keychain or required; map `keychainServices.OPENAI_API_KEY`
         for an endpoint that does need a key.
+      '';
+    };
+
+    openaiTimeoutMs = lib.mkOption {
+      type = lib.types.nullOr lib.types.ints.positive;
+      default = null;
+      example = 150000;
+      description = ''
+        Per-call deadline for synthesis, in milliseconds (exported as
+        OPENAI_TIMEOUT_MS). Null keeps src/llm.js's own default. A local model
+        on `openaiBaseUrl` can need more: its first call after the model was
+        unloaded pays the load, and a long answer on a laptop GPU is slower
+        than api.openai.com.
       '';
     };
 
