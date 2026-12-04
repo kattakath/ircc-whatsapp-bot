@@ -1,4 +1,4 @@
-// Content-based dedupe of resends (docs/conversation-design.md FIX-38, C19; S45, S54).
+// Content-based dedupe of resends (docs/explanation/conversation-design.md FIX-38, C19; S45, S54).
 //
 // On flaky data a person often resends the same question; each resend gets a new message id, so
 // id dedupe (FIX-13) cannot see it, and every copy used to start a ~27 s RAG turn. Precedent:

@@ -1,4 +1,4 @@
-// Live IRCC data (docs/conversation-design.md FIX-20): processing times and Express Entry draws.
+// Live IRCC data (docs/explanation/conversation-design.md FIX-20): processing times and Express Entry draws.
 //
 // The crawled processing-times page holds no durations (measured in the spec: zero in its first
 // 4,000 chars) — the numbers live in JSON feeds the official tools load. Fetched and read

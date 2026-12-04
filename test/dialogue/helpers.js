@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { createLiveData } from "../../src/livedata.js";
-// Offline dialogue harness (docs/conversation-design.md FIX-01). Hard rules from §7:
+// Offline dialogue harness (docs/explanation/conversation-design.md FIX-01). Hard rules from §7:
 // - no network: globalThis.fetch throws on ANY host, so a missed stub fails loudly;
 // - fake credentials only, so aisearch.js never reaches the login Keychain and llm.js
 //   never needs a real key (the env var is checked before the Keychain);

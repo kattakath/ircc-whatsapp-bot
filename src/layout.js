@@ -1,4 +1,4 @@
-// Answer layout, owned by code (docs/conversation-design.md FIX-18, §6 "Message layout"; S35, S36).
+// Answer layout, owned by code (docs/explanation/conversation-design.md FIX-18, §6 "Message layout"; S35, S36).
 //
 // Measured 2026-11-20: WhatsApp folds a message behind "Read more" after ~755-764 characters
 // (three live answers: 764, 759, 755), and the 44-question eval's answer bodies have a median of

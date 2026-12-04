@@ -1,4 +1,4 @@
-// Deterministic WhatsApp renderer (docs/conversation-design.md FIX-04, §6 "formatting contract").
+// Deterministic WhatsApp renderer (docs/explanation/conversation-design.md FIX-04, §6 "formatting contract").
 //
 // The model writes standard Markdown; CODE turns it into WhatsApp's dialect, so a model that
 // ignores formatting rules (live: `**double**` reached the phone) still renders correctly.

@@ -1,4 +1,4 @@
-// Media without text (docs/conversation-design.md FIX-23, S10/S48). Allowlisted senders only
+// Media without text (docs/explanation/conversation-design.md FIX-23, S10/S48). Allowlisted senders only
 // (FIX-40 runs first). One fixed "type it" line used to answer every photo, voice note and
 // sticker alike and ignore where the conversation was. Now each kind gets its own line, a pending
 // intake question is restated so the slot stays in reach, a repeat is shorter (tapering, Google
