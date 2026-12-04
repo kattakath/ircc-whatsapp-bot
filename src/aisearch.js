@@ -2,7 +2,7 @@
 // local pgvector `ragdb` corpus. One private instance holds the corpus; it
 // chunks and embeds each uploaded item itself, so this file only uploads whole
 // pages and runs searches. Plain `fetch`, no SDK: four REST calls do not earn a
-// dependency (and a lockfile change would move nix/package.nix's npmDepsHash).
+// dependency.
 //
 // Config is resolved LAZILY, on the first API call, so importing this module
 // (or db.js) needs no token — the offline test suite depends on that.

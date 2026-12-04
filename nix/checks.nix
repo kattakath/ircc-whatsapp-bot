@@ -28,12 +28,12 @@
       # not available to the gate; the dependencies have to be in the store before
       # the gate starts.
       #
-      # The hash is NOT duplicated here. `buildNpmPackage` exposes the
-      # `fetchNpmDeps` derivation it built as `.npmDeps`, so reading it off
-      # packages.default means `npmDepsHash` stays declared in exactly one place
-      # (nix/package.nix) and a lockfile bump can't leave this file stale.
+      # The dependency set is NOT re-declared here. `buildNpmPackage` exposes the
+      # `importNpmLock` derivation it was given as `.npmDeps`, so reading it off
+      # packages.default keeps the libsignal fetch override in exactly one place
+      # (nix/package.nix); the lockfile itself is the only pin.
       #
-      # `--ignore-scripts` reaches BOTH `npm ci` and the `npm rebuild` that
+      # `--ignore-scripts` reaches BOTH `npm install` and the `npm rebuild` that
       # npmConfigHook runs after it, which is the point: it skips `sharp`'s
       # build-from-source vips compile that package.nix needs and this does not.
       # The gate only ever RESOLVES module paths and parses files — it never loads
@@ -51,13 +51,9 @@
         src = lockSrc;
         npmDeps = self'.packages.default.npmDeps;
         npmFlags = [ "--ignore-scripts" ];
-        # Same reason as package.nix: npm wants to write into its cache dir, which
-        # is read-only in the store. Measured — without it `npm ci` dies EACCES on
-        # `$npmDeps/_cacache/tmp`.
-        makeCacheWritable = true;
         nativeBuildInputs = [
           pkgs.nodejs
-          pkgs.npmHooks.npmConfigHook
+          pkgs.importNpmLock.npmConfigHook
         ];
         dontBuild = true;
         installPhase = ''
