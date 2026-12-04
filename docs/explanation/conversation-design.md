@@ -6,6 +6,8 @@
 
 Everything here is **read-only analysis**: no repo edits, no real chats, no WhatsApp connection.
 
+> **Note (2026-12-04):** this spec predates the fixes it proposes. Its `file:function` references and "today" descriptions record the code as of 2026-11-19, so they may point at code that has since moved or changed. For which fixes have landed, see the [fix list](../reference/conversation-design-fixes.md). The implemented scenarios live as tests in `test/dialogue/` and `test/*.test.js`; the original 55-scenario draft (S01–S55) is in this doc's first PR, #26.
+
 **Evidence labels**
 - **measured**: reproduced in an offline MemorySaver probe or a counted measurement.
 - **read**: seen in the bot code, the vendored Baileys/LangGraph source, or a fetched primary page.
