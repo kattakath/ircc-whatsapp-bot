@@ -32,8 +32,8 @@
   },
   "image": "ghcr.io/kattakath/devcontainer:1",
   "name": "ircc-whatsapp-bot",
+  "onCreateCommand": "git -C / config --global --add safe.directory ${containerWorkspaceFolder}",
   "postCreateCommand": "direnv allow ${containerWorkspaceFolder}",
-  "postStartCommand": "git -C / config --global --add safe.directory ${containerWorkspaceFolder}",
   "workspaceFolder": "/workspaces/ircc-whatsapp-bot",
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/ircc-whatsapp-bot,type=bind"
 }
