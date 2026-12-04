@@ -1,4 +1,4 @@
-// Control words (docs/conversation-design.md FIX-15, C8; S27).
+// Control words (docs/explanation/conversation-design.md FIX-15, C8; S27).
 //
 // isResetCommand used to match "menu", "reset", "restart" or "start over" ANYWHERE in a message
 // of up to 30 characters, so "reset my GCKey password" (a real question) showed the menu. C8:

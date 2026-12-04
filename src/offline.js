@@ -1,4 +1,4 @@
-// Messages that arrived while the bot was offline (docs/conversation-design.md FIX-13, S23).
+// Messages that arrived while the bot was offline (docs/explanation/conversation-design.md FIX-13, S23).
 //
 // Baileys delivers them on reconnect as messages.upsert type "append" (already receipted), and
 // index.js used to drop every "append": the user saw two grey ticks, then silence. "append" is

@@ -1,4 +1,4 @@
-// Layer L3 output oracle (docs/conversation-design.md §7): checks every bot reply for the
+// Layer L3 output oracle (docs/explanation/conversation-design.md §7): checks every bot reply for the
 // formatting contract and grounding rules. Returns a list of violations; [] = clean.
 // FIX-04's renderer is what makes real replies pass; until then the oracle is applied to
 // stubbed replies and to known-bad samples.

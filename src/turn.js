@@ -1,7 +1,7 @@
 // One conversational turn for an ADMITTED sender (src/ingress.js decides that first).
 //
 // Extracted from index.js's processMessage so the offline dialogue harness can drive a
-// real turn with fakes for every outbound channel (docs/conversation-design.md FIX-01,
+// real turn with fakes for every outbound channel (docs/explanation/conversation-design.md FIX-01,
 // layer L2): `send(jid, content, options)` and `presence(state, jid)` are the only ways out, and
 // the harness counts them per inbound message. Behaviour is unchanged from processMessage.
 import { Command } from "@langchain/langgraph";

@@ -1,4 +1,4 @@
-// Compound questions (docs/conversation-design.md FIX-34, S43).
+// Compound questions (docs/explanation/conversation-design.md FIX-34, S43).
 //
 // One retrieval and one answer silently dropped the second and third question in "how much study
 // permit fee and can my wife work and kids school free?", which reads as "no". Precedent for

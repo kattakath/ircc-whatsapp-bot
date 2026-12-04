@@ -1,4 +1,4 @@
-// PII recognisers (docs/conversation-design.md FIX-07; PIPEDA Principle 5: limit use and
+// PII recognisers (docs/explanation/conversation-design.md FIX-07; PIPEDA Principle 5: limit use and
 // retention). Same shape as Microsoft Presidio's pattern recognizers: a named regex, plus a
 // context word where the bare pattern alone would misfire. The bot never needs any of these
 // numbers to answer, so a message that carries one is not processed at all (src/index.js).

@@ -1,4 +1,4 @@
-// Edits and deletes (docs/conversation-design.md FIX-14; S24, S25).
+// Edits and deletes (docs/explanation/conversation-design.md FIX-14; S24, S25).
 //
 // Baileys reports an edit and a "delete for everyone" as `messages.update`, which index.js never
 // handled (read: Utils/process-message.js, ProtocolMessage MESSAGE_EDIT and REVOKE). So an edited

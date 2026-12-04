@@ -13,7 +13,7 @@ import { SOURCES_NONE, classifyAct, isComplaintWithContent, isShortQuestion } fr
 
 // Everything that leaves the process (retrieval, web fallback, the LLM). buildGraph(deps)
 // takes overrides so the offline dialogue harness (test/dialogue/) runs with stubs:
-// docs/conversation-design.md FIX-01.
+// docs/explanation/conversation-design.md FIX-01.
 const DEFAULT_DEPS = { retrieve, topSimilarity, synthesize, webFallback, persistWebFallback, rewrite, live: createLiveData() };
 
 // FIX-03: a transient failure (AI Search 500, a dropped connection) is retried once,

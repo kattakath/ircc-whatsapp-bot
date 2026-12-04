@@ -1,4 +1,4 @@
-// One clarifying question for vague input (docs/conversation-design.md FIX-19, S37, S47).
+// One clarifying question for vague input (docs/explanation/conversation-design.md FIX-19, S37, S47).
 // Precedent: Aliannejadi et al. 2019 ("Asking Clarifying Questions in Open-Domain Information-
 // Seeking Conversations") and Rasa's clarification pattern: when a query is ambiguous, ONE
 // targeted question beats a generic answer. Only the clarifying branch ships here; abstaining on

@@ -1,4 +1,4 @@
-// Single writer per chat across reconnects (docs/conversation-design.md FIX-21).
+// Single writer per chat across reconnects (docs/explanation/conversation-design.md FIX-21).
 //
 // A Baileys reconnect builds a NEW socket. index.js used to rebuild its per-chat queues with it,
 // so a turn still running on the old queue and a new message on the new queue could run the same

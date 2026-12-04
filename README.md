@@ -36,6 +36,8 @@ flowchart LR
 More:
 
 - [How it works, and why LangGraph](docs/explanation/architecture.md)
+- [Conversation design: edge cases, formatting and context policy](docs/explanation/conversation-design.md)
+- [Conversation-design fixes and their status](docs/reference/conversation-design-fixes.md)
 - [Configuration: environment variables and Nix options](docs/reference/configuration.md)
 - [Run it as a Nix service](docs/how-to/run-as-a-nix-service.md)
 - [Refresh the IRCC corpus](docs/how-to/refresh-the-corpus.md)

@@ -1,4 +1,4 @@
-// Ingress gate (docs/conversation-design.md FIX-40, principle P0 "allowlist first").
+// Ingress gate (docs/explanation/conversation-design.md FIX-40, principle P0 "allowlist first").
 //
 // Every inbound message that could earn ANY outbound event (a reply, the media
 // nudge, a presence update) passes `admit()` first, in the per-chat queue, before

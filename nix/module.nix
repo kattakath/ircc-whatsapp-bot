@@ -208,7 +208,7 @@ in
       description = ''
         Send message text and answers to LangSmith with each trace. Off by default
         (LANGSMITH_HIDE_INPUTS/OUTPUTS): users' immigration details stay on this machine and
-        traces keep only timing, structure and errors (docs/conversation-design.md FIX-07).
+        traces keep only timing, structure and errors (docs/explanation/conversation-design.md FIX-07).
       '';
     };
 

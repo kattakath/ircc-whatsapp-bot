@@ -1,4 +1,4 @@
-// Pre-router dialogue-act gate (docs/conversation-design.md FIX-09).
+// Pre-router dialogue-act gate (docs/explanation/conversation-design.md FIX-09).
 //
 // Runs only where NO prompt is pending (menu-level routing): a pending yes/no, choice or slot
 // prompt binds first (P18 order; Rasa form validation maps slots before intent fallback).
