@@ -5,18 +5,15 @@
 # the one source of truth: no separate dependency hash to recompute when
 # Dependabot bumps it (same route as ismailkattakath/userscripts' flake).
 #
-# `sharp` (a transitive dep, pulled in by @whiskeysockets/baileys for
-# link-preview/sticker image handling) normally downloads a prebuilt libvips
-# binary in its postinstall — that needs network, which the Nix build sandbox
-# forbids. `--build-from-source` makes it compile against nixpkgs' own `vips`
-# instead (the standard nixpkgs fix for sharp-based packages).
+# No native compile and no extra build inputs. `sharp` (pulled in by
+# @whiskeysockets/baileys for link-preview/sticker images) has no install script:
+# its libvips build ships in the per-platform optional dependency
+# `@img/sharp-<os>-<cpu>`, an ordinary lockfile tarball importNpmLock fetches.
+# No other package in the lockfile carries a binding.gyp.
 {
   buildNpmPackage,
   importNpmLock,
   nodejs,
-  vips,
-  pkg-config,
-  python3,
 }:
 let
   npmRoot = ../.;
@@ -47,13 +44,6 @@ buildNpmPackage {
   # (ENOTCACHED). Skipping it drops nothing: package.json declares no
   # devDependencies and no lockfile entry is `"dev": true`.
   dontNpmPrune = true;
-
-  nativeBuildInputs = [
-    pkg-config
-    python3
-  ];
-  buildInputs = [ vips ];
-  npmFlags = [ "--build-from-source" ];
 
   inherit nodejs;
 

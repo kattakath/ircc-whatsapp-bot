@@ -34,10 +34,8 @@
       # (nix/package.nix); the lockfile itself is the only pin.
       #
       # `--ignore-scripts` reaches BOTH `npm install` and the `npm rebuild` that
-      # npmConfigHook runs after it, which is the point: it skips `sharp`'s
-      # build-from-source vips compile that package.nix needs and this does not.
-      # The gate only ever RESOLVES module paths and parses files — it never loads
-      # a native addon — so paying for that compile twice would buy nothing.
+      # npmConfigHook runs after it: the gate only ever RESOLVES module paths and
+      # parses files, so no lifecycle script has anything to give it.
       lockSrc = lib.fileset.toSource {
         root = ../.;
         fileset = lib.fileset.unions [
