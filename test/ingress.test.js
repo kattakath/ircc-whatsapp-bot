@@ -1,5 +1,5 @@
 // FIX-40 regression tests: the ingress gate (src/ingress.js). Scenarios S49 and S52
-// in test/fixtures/conversation-scenarios.json.
+// in the conversation-design spec (docs/explanation/conversation-design.md).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { admit, classifyInbound, jidTag } from "../src/ingress.js";
