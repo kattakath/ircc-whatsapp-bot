@@ -45,6 +45,15 @@ buildNpmPackage {
   # devDependencies and no lockfile entry is `"dev": true`.
   dontNpmPrune = true;
 
+  # importNpmLock's config hook restores the top-level lockfile "for closure size
+  # reductions", but npm's hidden lockfile still records every dependency as
+  # `resolved: file:…/nix/store/…tgz`, which keeps all of the tarballs in the
+  # runtime closure. Node never reads it; npm treats it as an optional cache.
+  # Retire this once nixpkgs' importNpmLock hook removes the file itself.
+  postInstall = ''
+    rm "$out/lib/node_modules/$pname/node_modules/.package-lock.json"
+  '';
+
   inherit nodejs;
 
   meta = {
