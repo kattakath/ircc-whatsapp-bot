@@ -111,6 +111,11 @@ let
     export CF_AI_SEARCH_INSTANCE=${lib.escapeShellArg cfg.aiSearch.instance}
     export LANGCHAIN_TRACING_V2=${if cfg.langsmithTracing then "true" else "false"}
     export LANGCHAIN_PROJECT=${lib.escapeShellArg cfg.langsmithProject}
+    ${lib.optionalString (cfg.langsmithTracing && !cfg.langsmithShowContent) ''
+      # FIX-07: traces keep timing and errors, never the conversation (langsmith SDK reads these).
+      export LANGSMITH_HIDE_INPUTS=true
+      export LANGSMITH_HIDE_OUTPUTS=true
+    ''}
     ${lib.optionalString (cfg.allowedNumbers != [ ]) ''
       export ALLOWED_NUMBERS=${lib.escapeShellArg (lib.concatStringsSep "," cfg.allowedNumbers)}
     ''}
@@ -120,6 +125,9 @@ let
       exit 1
     fi
     export OPENAI_MODEL=${lib.escapeShellArg cfg.model}
+    ${lib.optionalString (cfg.openaiTimeoutMs != null) ''
+      export OPENAI_TIMEOUT_MS=${toString cfg.openaiTimeoutMs}
+    ''}
     export RAGDB_URI=${lib.escapeShellArg cfg.ragdbUri}
     mkdir -p ${lib.escapeShellArg cfg.stateDir}
     cd ${lib.escapeShellArg cfg.stateDir}
@@ -175,10 +183,33 @@ in
       '';
     };
 
+    openaiTimeoutMs = lib.mkOption {
+      type = lib.types.nullOr lib.types.ints.positive;
+      default = null;
+      example = 150000;
+      description = ''
+        Per-call deadline for synthesis, in milliseconds (exported as
+        OPENAI_TIMEOUT_MS). Null keeps src/llm.js's own default. A local model
+        on `openaiBaseUrl` can need more: its first call after the model was
+        unloaded pays the load, and a long answer on a laptop GPU is slower
+        than api.openai.com.
+      '';
+    };
+
     langsmithTracing = lib.mkOption {
       type = lib.types.bool;
       default = true;
       description = "Enable LangSmith tracing (LANGCHAIN_TRACING_V2).";
+    };
+
+    langsmithShowContent = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Send message text and answers to LangSmith with each trace. Off by default
+        (LANGSMITH_HIDE_INPUTS/OUTPUTS): users' immigration details stay on this machine and
+        traces keep only timing, structure and errors (docs/conversation-design.md FIX-07).
+      '';
     };
 
     langsmithProject = lib.mkOption {
@@ -208,31 +239,14 @@ in
       };
     };
 
-    localRag = {
-      enable = lib.mkEnableOption ''
-        provisioning a local Postgres via nix-local-rag
-        (github:kattakath/nix-local-rag, pgvector + Ollama) for the bot's
-        LangGraph checkpoints, instead of bringing your own via `ragdbUri`.
-        Retrieval no longer uses it (Cloudflare AI Search since 2026-11-19).
-        Same "createLocally" idiom as
-        nixpkgs' own services.<app>.database.createLocally options -- off
-        by default so a host that already provisions pgvectorLocal itself
-        (e.g. because something else on the host also needs it) doesn't get
-        a second, redundant instance
-      '';
-    };
-
     ragdbUri = lib.mkOption {
       type = lib.types.str;
-      default = config.services.pgvectorLocal.databaseUri;
+      example = "postgresql://bot@127.0.0.1:5432/ircc";
       description = ''
         Postgres connection string for the LangGraph checkpointer
-        (PostgresSaver creates its own tables). Retrieval does not use it any
-        more -- that is Cloudflare AI Search. Defaults to nix-local-rag's own
-        `services.pgvectorLocal.databaseUri` (single-sourced, not
-        duplicated here) whether or not `localRag.enable` actually turns
-        that service on -- override this directly if you're pointing at
-        Postgres running elsewhere instead.
+        (PostgresSaver creates its own tables). Retrieval does not use it --
+        that is Cloudflare AI Search. Required: this flake bundles no Postgres,
+        so the host points it at one it already runs.
       '';
     };
 
@@ -285,16 +299,16 @@ in
       }
     ];
 
-    # `localRag.enable` is acted on by the `default` output's wrapper (flake.nix),
-    # the only output that imports nix-local-rag: defining `services.pgvectorLocal`
-    # here broke `botOnly` with "option does not exist" (measured 2026-11-19).
-
     launchd.agents.ircc-whatsapp-bot = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
       enable = true;
       config = {
         ProgramArguments = [ (lib.getExe runner) ];
         RunAtLoad = true;
         KeepAlive = true;
+        # The bot exits after 3 reconnects (~28s) so the supervisor restarts it. With
+        # launchd's 10s default a server-side rejection (405 on a retired WA version,
+        # 2026-12-01) became 1,036 logins in a row; 120s cuts that rate about 3x.
+        ThrottleInterval = 120;
         StandardOutPath = "${config.home.homeDirectory}/Library/Logs/ircc-whatsapp-bot.log";
         StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/ircc-whatsapp-bot.log";
       };
@@ -305,6 +319,7 @@ in
       Service = {
         ExecStart = lib.getExe runner;
         Restart = "always";
+        RestartSec = 120; # the same restart spacing as launchd's ThrottleInterval above
       };
       Install.WantedBy = [ "default.target" ];
     };

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "WhatsApp bot that answers Canadian immigration questions grounded in official IRCC pages, via a Cloudflare AI Search RAG store.",
+  "description": "WhatsApp bot answering Canadian immigration questions from official IRCC pages, retrieved via Cloudflare AI Search",
   "license": "MIT",
   "author": "Ismail Kattakath",
   "homepage": "https://github.com/kattakath/ircc-whatsapp-bot#readme",
@@ -35,7 +35,7 @@
   "scripts": {
     "start": "node src/index.js",
     "lint": "node scripts/lint.js",
-    "test": "node --test test/*.test.js",
+    "test": "node --test test/*.test.js test/dialogue/*.test.js",
     "test:pipeline": "node src/test-pipeline.js",
     "inngest:serve": "node scripts/inngest/serve.js"
   },
@@ -46,6 +46,7 @@
     "cheerio": "^1.2.0",
     "dotenv": "^17.4.2",
     "inngest": "^4.18.1",
+    "marked": "18.1.3",
     "openai": "^4.68.0",
     "pg": "^8.13.1",
     "pino": "^9.5.0",

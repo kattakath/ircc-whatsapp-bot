@@ -17,7 +17,7 @@ buildNpmPackage {
   version = "0.1.0";
   src = ../.;
 
-  npmDepsHash = "sha256-mm0ydL2UeviP4eU0oor1GHHVG1UhMugN+1D3X6ypIy4=";
+  npmDepsHash = "sha256-gEo1wq/b0ywolFOvETyphGI3sejA79qmkX9TBp20QRk=";
 
   # No "build" script in package.json — plain JS, nothing to bundle.
   dontNpmBuild = true;
